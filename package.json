@@ -1,0 +1,43 @@
+{
+  "name": "cloud-disaster-management",
+  "version": "2.1.0",
+  "description": "CDEMS - Cloud-Based Disaster and Emergency Management System (EC2, S3, SQS, DynamoDB, SNS, IAM)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "cloud-computing",
+    "aws",
+    "ec2",
+    "s3",
+    "sqs",
+    "dynamodb",
+    "sns"
+  ],
+  "author": "Utpal Kabiraj, Jiya, Jayesh Kanti Poddar",
+  "contributors": [
+    "Utpal Kabiraj",
+    "Jiya",
+    "Jayesh Kanti Poddar"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.700.0",
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@aws-sdk/client-sns": "^3.700.0",
+    "@aws-sdk/client-sqs": "^3.700.0",
+    "@aws-sdk/lib-dynamodb": "^3.700.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
