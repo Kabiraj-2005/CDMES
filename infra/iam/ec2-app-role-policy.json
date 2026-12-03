@@ -1,0 +1,54 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "S3IncidentMediaAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:DeleteObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::cdems-incident-media-bucket",
+        "arn:aws:s3:::cdems-incident-media-bucket/*"
+      ]
+    },
+    {
+      "Sid": "SQSIncidentProcessingQueue",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:SendMessage",
+        "sqs:ReceiveMessage",
+        "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes"
+      ],
+      "Resource": "arn:aws:sqs:*:*:cdems-incident-queue"
+    },
+    {
+      "Sid": "DynamoDBIncidentNoSQLAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:GetItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Scan",
+        "dynamodb:Query"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:*:*:table/cdems_incidents",
+        "arn:aws:dynamodb:*:*:table/cdems_users"
+      ]
+    },
+    {
+      "Sid": "SNSEmergencyAlertsPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sns:*:*:cdems-emergency-alerts"
+    }
+  ]
+}
