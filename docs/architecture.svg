@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 720" width="1180" height="720" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#37474f"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8a979e"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="720" fill="#ffffff"/>
+  <text x="590" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1d2b33">CDEMS: System Architecture on AWS</text>
+
+  <!-- AWS cloud boundary -->
+  <rect x="250" y="60" width="900" height="640" rx="12" fill="#fffaf2" stroke="#e08a00" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="270" y="86" font-size="15" font-weight="bold" fill="#9a5a00">AWS Cloud (Region: ap-southeast-2, Sydney)</text>
+
+  <!-- Users -->
+  <rect x="30" y="230" width="170" height="70" rx="8" fill="#f3f6f7" stroke="#37474f"/>
+  <text x="115" y="260" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b33">Citizen</text>
+  <text x="115" y="280" text-anchor="middle" font-size="12" fill="#4a5a62">Report and track</text>
+
+  <rect x="30" y="330" width="170" height="70" rx="8" fill="#f3f6f7" stroke="#37474f"/>
+  <text x="115" y="360" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b33">Authority</text>
+  <text x="115" y="380" text-anchor="middle" font-size="12" fill="#4a5a62">Review, update status</text>
+
+  <text x="205" y="320" font-size="11" fill="#37474f">HTTP :3000</text>
+
+  <!-- VPC -->
+  <rect x="285" y="105" width="375" height="370" rx="10" fill="#f4f9ff" stroke="#1c5a99" stroke-dasharray="5 4"/>
+  <text x="300" y="128" font-size="13" font-weight="bold" fill="#1c5a99">Default VPC</text>
+  <text x="300" y="146" font-size="12" fill="#1c5a99">Security group: TCP 3000 from owner IP only</text>
+
+  <!-- EC2 -->
+  <rect x="310" y="160" width="320" height="300" rx="8" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+  <text x="470" y="185" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d2b33">EC2 instance</text>
+  <text x="470" y="204" text-anchor="middle" font-size="12" fill="#4a5a62">t3.micro, Amazon Linux 2023, Node.js 22 (systemd)</text>
+  <text x="470" y="222" text-anchor="middle" font-size="11" fill="#0b4f4c">IAM role: least privilege, no access keys</text>
+
+  <rect x="330" y="240" width="280" height="50" rx="6" fill="#e0f2ef" stroke="#0b7a75"/>
+  <text x="470" y="261" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b4f4c">Web frontend</text>
+  <text x="470" y="279" text-anchor="middle" font-size="11" fill="#0b4f4c">HTML, CSS, JavaScript</text>
+
+  <rect x="330" y="300" width="280" height="50" rx="6" fill="#e0f2ef" stroke="#0b7a75"/>
+  <text x="470" y="321" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b4f4c">Express REST API</text>
+  <text x="470" y="339" text-anchor="middle" font-size="11" fill="#0b4f4c">JWT login, citizen and authority roles</text>
+
+  <rect x="330" y="360" width="280" height="50" rx="6" fill="#e0f2ef" stroke="#0b7a75"/>
+  <text x="470" y="381" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b4f4c">Background worker</text>
+  <text x="470" y="399" text-anchor="middle" font-size="11" fill="#0b4f4c">Sets priority, marks VERIFIED</text>
+
+
+  <!-- Managed services -->
+  <rect x="760" y="110" width="280" height="70" rx="8" fill="#ffffff" stroke="#37474f"/>
+  <text x="900" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b33">Amazon S3</text>
+  <text x="900" y="160" text-anchor="middle" font-size="12" fill="#4a5a62">Photos, PDFs, app bundle (private)</text>
+
+  <rect x="760" y="210" width="280" height="70" rx="8" fill="#ffffff" stroke="#37474f"/>
+  <text x="900" y="240" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b33">Amazon DynamoDB</text>
+  <text x="900" y="260" text-anchor="middle" font-size="12" fill="#4a5a62">cdems_incidents, cdems_users</text>
+
+  <rect x="760" y="310" width="280" height="70" rx="8" fill="#ffffff" stroke="#37474f"/>
+  <text x="900" y="340" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b33">Amazon SQS</text>
+  <text x="900" y="360" text-anchor="middle" font-size="12" fill="#4a5a62">cdems-incident-queue</text>
+
+  <rect x="760" y="410" width="280" height="70" rx="8" fill="#ffffff" stroke="#37474f"/>
+  <text x="900" y="440" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d2b33">Amazon SNS</text>
+  <text x="900" y="460" text-anchor="middle" font-size="12" fill="#4a5a62">cdems-emergency-alerts topic</text>
+
+  <rect x="760" y="600" width="280" height="60" rx="8" fill="#ffffff" stroke="#8a979e"/>
+  <text x="900" y="626" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b33">AWS Budgets</text>
+  <text x="900" y="645" text-anchor="middle" font-size="12" fill="#4a5a62">$5 monthly cost alert</text>
+
+  <!-- API -> services (enter from the left) -->
+  <path d="M610 312 H 690 V 145 H 756" fill="none" stroke="#37474f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M610 325 H 705 V 245 H 756" fill="none" stroke="#37474f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M610 338 H 720 V 345 H 756" fill="none" stroke="#37474f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="698" y="138" font-size="11" fill="#37474f">1 upload</text>
+  <text x="712" y="238" font-size="11" fill="#37474f">2 save</text>
+  <text x="716" y="368" font-size="11" fill="#37474f">3 queue</text>
+
+  <!-- Worker <-> services (enter from the right) -->
+  <path d="M450 410 V 520 H 1090 V 345 H 1044" fill="none" stroke="#37474f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M400 410 V 535 H 1110 V 245 H 1044" fill="none" stroke="#37474f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M500 410 V 505 H 1070 V 445 H 1044" fill="none" stroke="#37474f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1048" y="338" font-size="11" fill="#37474f">4 poll</text>
+  <text x="1046" y="238" font-size="11" fill="#37474f">5 update</text>
+  <text x="1046" y="438" font-size="11" fill="#37474f">6 alert</text>
+
+  <!-- Deployment -->
+  <rect x="285" y="570" width="375" height="110" rx="10" fill="#f7f7f7" stroke="#8a979e" stroke-dasharray="5 4"/>
+  <text x="300" y="592" font-size="13" font-weight="bold" fill="#4a5a62">Deployment</text>
+  <rect x="300" y="605" width="160" height="62" rx="6" fill="#ffffff" stroke="#8a979e"/>
+  <text x="380" y="630" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b33">EC2 user-data</text>
+  <text x="380" y="649" text-anchor="middle" font-size="11" fill="#4a5a62">pulls app from S3 on boot</text>
+  <rect x="485" y="605" width="160" height="62" rx="6" fill="#ffffff" stroke="#8a979e"/>
+  <text x="565" y="630" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d2b33">AWS CloudShell</text>
+  <text x="565" y="649" text-anchor="middle" font-size="11" fill="#4a5a62">cloudshell-deploy.sh</text>
+  <path d="M485 636 H 464" fill="none" stroke="#8a979e" stroke-width="1.5" marker-end="url(#arrow-grey)"/>
+  <path d="M350 605 V 464" fill="none" stroke="#8a979e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-grey)"/>
+
+  <!-- Legend -->
+  <text x="30" y="560" font-size="12" font-weight="bold" fill="#1d2b33">Request flow</text>
+  <text x="30" y="580" font-size="11" fill="#4a5a62">1-3 API saves file, record, job</text>
+  <text x="30" y="597" font-size="11" fill="#4a5a62">4-6 worker handles job later</text>
+  <line x1="30" y1="620" x2="70" y2="620" stroke="#37474f" stroke-width="1.5"/>
+  <text x="78" y="624" font-size="11" fill="#4a5a62">runtime</text>
+  <line x1="30" y1="640" x2="70" y2="640" stroke="#8a979e" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="78" y="644" font-size="11" fill="#4a5a62">deployment</text>
+  <path d="M200 265 H 306" fill="none" stroke="#37474f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M200 365 H 306" fill="none" stroke="#37474f" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
